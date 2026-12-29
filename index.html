@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#121815">
+  <meta name="description" content="Find duas and dhikr in Arabic with English and Bangla pronunciation guides, meanings, hadith references and a tasbih counter.">
+  <meta name="apple-mobile-web-app-title" content="Sakinah">
+  <title>Sakinah | Dua and Dhikr Web App</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="sakinah.png">
+  <link rel="apple-touch-icon" href="sakinah.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="library.js" defer></script>
+  <script src="library-bn.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="identity">
+        <a class="brand" href="#library">
+          <span data-i18n="brand">Sakinah</span>
+          <small data-i18n="appName">Dua &amp; Dhikr</small>
+        </a>
+        <button id="streak" type="button" aria-controls="streakInfo" aria-expanded="false">Day 0</button>
+      </div>
+      <nav class="section-links" aria-label="Sections" data-aria="sections">
+        <a href="#library" data-i18n="library">Library</a>
+        <a href="#reader" data-i18n="reader">Reader</a>
+        <a href="#activity" data-i18n="activity">Activity</a>
+        <button type="button" id="homeHelp" aria-expanded="false" aria-controls="homeSteps" data-i18n="homeHelp">Home screen</button>
+      </nav>
+      <div class="preferences">
+        <select id="language" aria-label="Choose language" data-aria="languageLabel">
+          <option lang="en" value="en">English</option>
+          <option lang="bn" value="bn">বাংলা</option>
+        </select>
+        <select id="theme" data-aria="themeLabel" aria-label="Color theme">
+          <option value="dark" data-i18n="darkTheme">Dark</option>
+          <option value="light" data-i18n="lightTheme">Light</option>
+          <option value="contrast" data-i18n="contrastTheme">High contrast</option>
+        </select>
+      </div>
+      <div class="font-controls">
+        <button id="smaller" type="button" class="button" aria-label="Decrease text size" data-aria="smaller"><span class="lens" aria-hidden="true">−</span></button>
+        <button id="larger" type="button" class="button" aria-label="Increase text size" data-aria="larger"><span class="lens" aria-hidden="true">+</span></button>
+      </div>
+    </div>
+    <p id="streakInfo" class="shell" hidden data-i18n="streakInfo">Recite a dua or dhikr and tap the counter at least once to add today to your streak. Each day counts once. If you miss a day, your next recitation starts a new streak.</p>
+    <section id="homeSteps" class="shell" aria-labelledby="homeTitle" hidden>
+      <h2 id="homeTitle" data-i18n="homeTitle">Add Sakinah to your home screen</h2>
+      <div class="home-guides">
+        <div>
+          <h3 data-i18n="androidTitle">Android with Chrome</h3>
+          <ol>
+            <li data-i18n="androidOpen">Open Sakinah in Chrome and tap the three dots (⋮) beside the address bar.</li>
+            <li data-i18n="androidMenu">Tap “Install and create shortcut”, then “Create shortcut”. Some versions call this “Add to Home screen”.</li>
+            <li data-i18n="androidAdd">Check the name and tap “Add”.</li>
+          </ol>
+        </div>
+        <div>
+          <h3 data-i18n="appleTitle">iPhone or iPad with Safari</h3>
+          <ol>
+            <li data-i18n="appleOpen">Open Sakinah in Safari and tap “Share”. You may need to open the page menu first.</li>
+            <li data-i18n="appleMenu">Scroll down and tap “Add to Home Screen”. If it’s missing, open “Edit Actions” and add it to the list.</li>
+            <li data-i18n="appleAdd">To open Sakinah in its own window, turn on “Open as Web App” if available. Tap “Add”.</li>
+          </ol>
+        </div>
+      </div>
+      <button type="button" class="button" id="hideHomeSteps" data-i18n="close">Close</button>
+    </section>
+  </header>
+
+  <main class="shell layout library-page">
+    <p class="welcome"><span data-i18n="welcome">You don’t have to be perfect to remember Allah. Begin again today, trusting in His mercy.</span>&nbsp;<span class="rose" aria-hidden="true">🌹</span></p>
+    <section id="reader" class="panel reader" aria-labelledby="entryTitle" tabindex="-1" hidden>
+      <nav class="pagination" aria-label="Remembrance pages" data-aria="pagination">
+        <button id="previous" type="button" class="button page-button" aria-label="Previous remembrance" data-aria="previous"><span aria-hidden="true">←</span> <span data-i18n="previousShort">Prev</span></button>
+        <span class="page-position" id="pagePosition"></span>
+        <button id="next" type="button" class="button page-button" aria-label="Next remembrance" data-aria="next"><span data-i18n="nextShort">Next</span> <span aria-hidden="true">→</span></button>
+      </nav>
+
+      <article id="remembrancePage" class="remembrance">
+        <div class="section-heading">
+          <h1 id="entryTitle">Alhamdulillah</h1>
+          <div class="reader-actions">
+            <button id="jumpToCounter" type="button" class="button" hidden><span data-i18n="jumpToCounter">Counter</span> ↓</button>
+            <button id="favorite" type="button" class="button favorite" aria-label="Save current remembrance" aria-pressed="false">☆</button>
+          </div>
+        </div>
+        <p id="arabic" class="arabic" lang="ar" dir="rtl"></p>
+        <div class="reading-text">
+          <p id="pronunciation" class="pronunciation"></p>
+          <p><strong class="meaning-label" data-i18n="meaningLabel">Meaning:</strong> <span id="meaning"></span></p>
+        </div>
+        <div class="reference">
+          <a id="source" target="_blank" rel="noopener noreferrer"></a>
+          <p><strong id="guidanceLabel" data-i18n="hadithGuidance" hidden>Hadith guidance.</strong> <span id="context"></span></p>
+        </div>
+      </article>
+      <span id="pageAnnouncement" class="sr" role="status"></span>
+
+      <div class="counter-block">
+        <div class="tasbih">
+          <div id="beads" class="beads" aria-hidden="true"></div>
+          <button id="tap" type="button" class="count-button" aria-describedby="status">
+            <strong data-i18n="tap">Tap to count</strong>
+            <span class="count" id="count">0</span>
+            <small id="target"></small>
+          </button>
+        </div>
+        <div id="meter" class="meter" role="progressbar" aria-label="Goal progress" data-aria="progress" aria-valuemin="0" aria-valuemax="33" aria-valuenow="0">
+          <span id="bar"></span>
+        </div>
+        <div id="counterSummary" class="counter-summary">
+          <button id="goalToggle" class="button" type="button" aria-controls="goalForm" aria-expanded="false">
+            <span data-i18n="goalLabel">Counter goal</span> <span aria-hidden="true" class="chevron">▾</span>
+          </button>
+        </div>
+        <p id="storageNote" class="notice" role="status"></p>
+        <p class="notice counter-status" id="status" role="status"></p>
+        <form id="goalForm" class="goal-form" novalidate hidden>
+          <button id="openCount" type="button" class="button" data-i18n="openCount">Open count</button>
+          <div class="goal-fields">
+            <label class="sr" for="goal" data-i18n="goalLabel">Counter goal</label>
+            <input id="goal" type="text" inputmode="numeric" autocomplete="off" maxlength="16" aria-describedby="goalNote" data-placeholder="goalPlaceholder" placeholder="Enter a number">
+            <button type="submit" class="button" data-i18n="setGoal">Set</button>
+          </div>
+          <button id="hadithCount" type="button" class="button" data-i18n="useHadithCount" hidden>Use hadith count</button>
+          <p id="goalNote" class="notice" aria-live="polite"></p>
+        </form>
+        <div class="counter-tools">
+          <button id="undo" type="button" class="button" data-i18n="undo">Undo</button>
+          <button id="reset" type="button" class="button" data-i18n="reset">Reset counter</button>
+          <button id="vibrate" type="button" class="button" aria-pressed="false" data-i18n="vibration">Vibration</button>
+        </div>
+        <p id="vibrationNote" class="notice" hidden data-i18n="visualFeedback">This browser uses on-screen tap feedback.</p>
+        <p class="notice" data-i18n="countNotice">Count only what you recite. The counter measures repetitions, not the value of your worship.</p>
+      </div>
+    </section>
+
+    <section id="library" class="panel library" aria-labelledby="libraryHeading" tabindex="-1">
+      <div class="section-heading">
+        <h2 id="libraryHeading" data-i18n="libraryHeading">Remembrance library</h2>
+        <div class="library-summary">
+          <span id="entryCount" class="notice" role="status"></span>
+          <button id="showAll" class="button" type="button" data-i18n="showAll" hidden>Show all</button>
+        </div>
+      </div>
+      <div class="library-tools">
+        <input id="search" type="search" data-placeholder="searchPlaceholder" placeholder="Search the library" data-aria="searchLabel" aria-label="Search remembrance library">
+        <select id="filter" data-aria="filterLabel" aria-label="Filter by situation"></select>
+      </div>
+      <ul id="entries" class="entries"></ul>
+      <p id="emptyLibrary" class="notice" hidden data-i18n="emptyLibrary">No entries match your search.</p>
+    </section>
+
+    <section id="activity" class="activity" data-aria="activity" aria-label="Activity" tabindex="-1" hidden>
+      <h2 data-i18n="activity">Activity</h2>
+      <p id="dailyTotal" class="today-total"><span data-i18n="today">Total recitations today</span> <strong id="today">0</strong></p>
+      <details class="authenticity">
+        <summary data-i18n="authenticity">Sources</summary>
+        <p>
+          <strong data-i18n="wuduQuestion">Do I need wudu for dhikr or dua?</strong>
+          <span data-i18n="wuduAnswer">You can remember Allah and make dua without first performing wudu or ghusl.</span>
+          <a href="https://seekersguidance.org/answers/purity-shafii-fiqh/do-i-need-a-ghusl-and-permission-to-recite-dhikr-repeatedly/" target="_blank" rel="noopener" data-i18n="shafii">Shafi‘i guidance</a>
+        </p>
+        <p>
+          <strong data-i18n="periodQuestion">Can I make dhikr and dua during my period?</strong>
+          <span data-i18n="periodAnswer">Yes. Umm ‘Atiyyah (may Allah be pleased with her) reported that women who were menstruating were also asked to come out on Eid to say “Allahu Akbar” and make dua with everyone else.</span>
+          <a href="https://sunnah.com/bukhari:971" target="_blank" rel="noopener" data-i18n="bukhari971">Sahih al-Bukhari 971</a> ·
+          <a href="https://seekersguidance.org/answers/hanafi-fiqh/what-are-acts-of-worship-a-menstruating-woman-can-engage-in/" target="_blank" rel="noopener" data-i18n="hanafi">Hanafi guidance</a>
+        </p>
+        <p data-i18n="authLibrary">Only hadith-based remembrance and supplications are included. There is no standalone surah or Quran-recitation mode. Phrases overlapping with Quranic wording are used here as dhikr or dua, not tilawah. The meanings are concise renderings, and transliterations are reading aids. The emotion labels help you navigate and do not imply that a particular repetition guarantees a worldly result. The library is a curated selection.</p>
+        <p data-i18n="authCounts">Counts are personal organizational goals unless a specific hadith count and context are explicitly stated. You may recite without using a counter. For illness, dua accompanies appropriate care.</p>
+      </details>
+      <button id="clear" type="button" class="button" data-i18n="clear">Clear activity</button>
+    </section>
+  </main>
+</body>
+</html>
